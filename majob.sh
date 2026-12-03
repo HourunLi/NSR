@@ -19,6 +19,14 @@ case "${2:-1.5b}" in
     *) die "$usage" ;;
 esac
 
+# RESUME_DIR=<existing run dir> continues that run from its latest checkpoint.
+resume_dir=${RESUME_DIR:-}
+if [[ -n "$resume_dir" ]]; then
+    [[ "$mode" == baseline || "$mode" == nsr ]] || die "RESUME_DIR requires mode baseline or nsr"
+    [[ -d "$resume_dir/checkpoints" ]] || die "No checkpoints directory in RESUME_DIR: $resume_dir"
+    resume_dir=$(cd -- "$resume_dir" && pwd -P)
+fi
+
 repo_root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
 cd "$repo_root/NSR-baseline" || die "Cannot find NSR-baseline in $repo_root"
 
@@ -162,15 +170,22 @@ else
         die "Ray cluster startup failed. See the Ray logs on all ModelArts nodes."
 fi
 
-mkdir -p -- "$runs_dir"
-batch_dir=$(mktemp -d -- "$runs_dir/run-XXXXXXXX") ||
-    die "Cannot create a run directory under $runs_dir"
-printf 'Ray temp: %s\nRun output: %s\n' "$RAY_TMPDIR" "$batch_dir"
+if [[ -z "$resume_dir" ]]; then
+    mkdir -p -- "$runs_dir"
+    batch_dir=$(mktemp -d -- "$runs_dir/run-XXXXXXXX") ||
+        die "Cannot create a run directory under $runs_dir"
+fi
+printf 'Ray temp: %s\nRun output: %s\n' "$RAY_TMPDIR" "${resume_dir:-$batch_dir}"
 
 run_training() {
     local label=$1 enable_nsr=$2
     local name="${run_prefix}-${label}-${steps}"
-    local run_dir="$batch_dir/$name"
+    local run_dir="${resume_dir:-$batch_dir/$name}"
+    local resume_args=() tee_args=()
+    if [[ -n "$resume_dir" ]]; then
+        resume_args=(trainer.resume_mode=auto)
+        tee_args=(-a)
+    fi
 
     mkdir -p -- "$run_dir/validation" "$run_dir/checkpoints"
     printf 'Starting %s | output: %s\n' "$name" "$run_dir"
@@ -179,7 +194,8 @@ run_training() {
         "actor_rollout_ref.actor.NSR=$enable_nsr" \
         "actor_rollout_ref.rollout.max_num_batched_tokens=$max_batched_tokens" \
         "trainer.nnodes=$nnodes" "trainer.n_gpus_per_node=$gpu_count" "${ray_init_args[@]}" \
-        2>&1 | tee "$run_dir/train.log"
+        "${resume_args[@]}" \
+        2>&1 | tee "${tee_args[@]}" "$run_dir/train.log"
 }
 
 case "$mode" in

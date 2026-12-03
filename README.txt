@@ -35,7 +35,15 @@ cd "${MA_JOB_DIR}/NSR" && bash majob.sh both 7b
 # 如需使用其他缓存目录，可设置 HF_HOME。
 # 离线运行前准备本地模型权重及训练和验证 Parquet，AIME 文件须有 960 行。
 # 每次启动会在 RAY_DATA_HOME/paper-runs 下新建 run-XXXXXXXX，两个实验各有一个子目录。
-# 可用 RUNS_DIR 指定输出根目录。重跑会从初始模型开始训练。
+# 可用 RUNS_DIR 指定输出根目录。直接重跑会从初始模型开始训练；续训见下方 RESUME_DIR。
+
+# 断点续训：RESUME_DIR 指向已有的运行目录（含 checkpoints/ 的那一层，即 run-XXXXXXXX/<实验名>），只支持 baseline 或 nsr。
+# 脚本复用该目录并加 trainer.resume_mode=auto，从最新的 global_step_* 继续，train.log 追加写入。
+# 模式须与目录对应：baseline 的目录用 baseline，NSR 的目录用 nsr；不能用 both。
+# 续训 baseline：
+cd "${MA_JOB_DIR}/NSR" && RESUME_DIR="<RAY_DATA_HOME>/paper-runs/run-XXXXXXXX/<baseline 实验名>" bash majob.sh baseline 7b
+# 续训 NSR：
+cd "${MA_JOB_DIR}/NSR" && RESUME_DIR="<RAY_DATA_HOME>/paper-runs/run-XXXXXXXX/<nsr 实验名>" bash majob.sh nsr 7b
 
 # 开发机也可以用同一个启动脚本。未设置 MA_JOB_DIR 时，
 # 数据根目录默认是脚本所在的仓库目录，HF 缓存默认是该数据根目录下的 cache/huggingface。
