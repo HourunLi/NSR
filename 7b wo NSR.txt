@@ -1,70 +1,275 @@
 for qwen 7b result 报错
-
-Training Progress: 759it [43:37:15, 189.15s/it]
-[36m(TaskRunner pid=4200)[0m step:273 - global_seqlen/min:217103 - global_seqlen/max:278902 - global_seqlen/minmax_diff:61799 - global_seqlen/balanced_min:257383 - global_seqlen/balanced_max:257384 - global_seqlen/mean:257383.46875 - actor/entropy:0.012583615258336067 - actor/ppl:1.0130956172943115 - actor/pg_loss:0.013296685297973454 - actor/pg_clipfrac:0.0008208550525523606 - actor/ppo_kl:0.0003026729320367849 - actor/pg_clipfrac_lower:0.0 - actor/grad_norm:0.2382375430315733 - perf/mfu/actor:0.42477647899680865 - perf/max_memory_allocated_gb:65.41025400161743 - perf/max_memory_reserved_gb:123.412109375 - perf/cpu_memory_used_gb:83.95471572875977 - actor/lr:1e-06 - critic/score/mean:0.6841534376144409 - critic/score/max:1.0 - critic/score/min:-1.7744140625 - critic/rewards/mean:0.6841534376144409 - critic/rewards/max:1.0 - critic/rewards/min:-1.7744140625 - critic/advantages/mean:0.00044002055074088275 - critic/advantages/max:3.7499923706054688 - critic/advantages/min:-3.7499938011169434 - critic/returns/mean:0.00044002055074088275 - critic/returns/max:3.7499923706054688 - critic/returns/min:-3.7499938011169434 - response_length/mean:789.5838623046875 - response_length/max:1826.0 - response_length/min:197.0 - response_length/clip_ratio:0.0 - prompt_length/mean:215.8203125 - prompt_length/max:476.0 - prompt_length/min:120.0 - prompt_length/clip_ratio:0.0 - timing_s/generate_sequences:114.31060791015625 - timing_s/reshard:5.194070816040039 - timing_s/gen:1392.4678220376372 - timing_s/reward:113.19178890809417 - timing_s/step:1629.9701001010835 - timing_s/old_log_prob:24.87957240641117 - timing_s/adv:0.21572670340538025 - timing_s/update_actor:92.1782152093947 - timing_per_token_ms/update_actor:0.011191741409358033 - timing_per_token_ms/gen:0.2152766669852944 - timing_per_token_ms/adv:2.6192278448023413e-05 - perf/total_num_tokens:8236271 - perf/time_per_step:1629.9701001010835 - perf/throughput:157.90686512227325 - train/num_gen_batches:10
-[36m(TaskRunner pid=4200)[0m 
-Training Progress: 760it [43:39:52, 179.40s/it]
-[36m(TaskRunner pid=4200)[0m num_prompt_in_batch=49 < prompt_bsz=512
-[36m(TaskRunner pid=4200)[0m num_gen_batches=1. Keep generating...
-[36m(TaskRunner pid=4200)[0m 
-Training Progress: 761it [43:42:30, 173.01s/it]
-[36m(TaskRunner pid=4200)[0m num_prompt_in_batch=107 < prompt_bsz=512
-[36m(TaskRunner pid=4200)[0m num_gen_batches=2. Keep generating...
-[36m(TaskRunner pid=4200)[0m 
-Training Progress: 762it [43:45:01, 166.50s/it]
-[36m(TaskRunner pid=4200)[0m num_prompt_in_batch=150 < prompt_bsz=512
-[36m(TaskRunner pid=4200)[0m num_gen_batches=3. Keep generating...
-[36m(TaskRunner pid=4200)[0m 
-Training Progress: 763it [43:47:28, 160.36s/it]
-[36m(TaskRunner pid=4200)[0m num_prompt_in_batch=199 < prompt_bsz=512
-[36m(TaskRunner pid=4200)[0m num_gen_batches=4. Keep generating...
-[36m(TaskRunner pid=4200)[0m 
-Training Progress: 764it [43:49:57, 157.11s/it]
-[36m(TaskRunner pid=4200)[0m num_prompt_in_batch=245 < prompt_bsz=512
-[36m(TaskRunner pid=4200)[0m num_gen_batches=5. Keep generating...
-[36m(TaskRunner pid=4200)[0m 
-Training Progress: 765it [43:52:28, 155.34s/it]
-[36m(TaskRunner pid=4200)[0m num_prompt_in_batch=301 < prompt_bsz=512
-[36m(TaskRunner pid=4200)[0m num_gen_batches=6. Keep generating...
-[36m(TaskRunner pid=4200)[0m 
-Training Progress: 766it [43:54:59, 154.03s/it]
-[36m(TaskRunner pid=4200)[0m num_prompt_in_batch=344 < prompt_bsz=512
-[36m(TaskRunner pid=4200)[0m num_gen_batches=7. Keep generating...
-[36m(TaskRunner pid=4200)[0m 
-Training Progress: 767it [43:57:32, 153.73s/it]
-[36m(TaskRunner pid=4200)[0m num_prompt_in_batch=407 < prompt_bsz=512
-[36m(TaskRunner pid=4200)[0m num_gen_batches=8. Keep generating...
-[36m(TaskRunner pid=4200)[0m 
-Training Progress: 768it [44:00:08, 154.48s/it]
-[36m(TaskRunner pid=4200)[0m num_prompt_in_batch=468 < prompt_bsz=512
-[36m(TaskRunner pid=4200)[0m num_gen_batches=9. Keep generating...
-[36m(TaskRunner pid=4200)[0m 
-Training Progress: 768it [44:02:38, 206.46s/it]
-[36m(TaskRunner pid=4200)[0m num_prompt_in_batch=510 < prompt_bsz=512
-Error executing job with overrides: ['majob=7b', 'actor_rollout_ref.actor.NSR=false', 'actor_rollout_ref.rollout.max_num_batched_tokens=10240', 'trainer.nnodes=4', 'trainer.n_gpus_per_node=8']
-Traceback (most recent call last):
-  File "/home/ma-user/modelarts/user-job-dir/NSR/NSR-baseline/recipe/dapo/main_dapo.py", line 33, in main
-    run_ppo(config)
-  File "/home/ma-user/modelarts/user-job-dir/NSR/NSR-baseline/recipe/dapo/main_dapo.py", line 60, in run_ppo
-    ray.get(runner.run.remote(config))
-  File "/home/ma-user/anaconda3/envs/nsr/lib/python3.11/site-packages/ray/_private/auto_init_hook.py", line 21, in auto_init_wrapper
-    return fn(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^
-  File "/home/ma-user/anaconda3/envs/nsr/lib/python3.11/site-packages/ray/_private/client_mode_hook.py", line 103, in wrapper
-    return func(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ma-user/anaconda3/envs/nsr/lib/python3.11/site-packages/ray/_private/worker.py", line 2771, in get
-    values, debugger_breakpoint = worker.get_objects(object_refs, timeout=timeout)
-                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ma-user/anaconda3/envs/nsr/lib/python3.11/site-packages/ray/_private/worker.py", line 919, in get_objects
-    raise value.as_instanceof_cause()
-ray.exceptions.RayTaskError(ValueError): [36mray::TaskRunner.run()[39m (pid=4200, ip=192.168.145.132, actor_id=44a72fed00f004137b6bb39d01000000, repr=<main_dapo.TaskRunner object at 0x7f08dd4bb5d0>)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ma-user/modelarts/user-job-dir/NSR/NSR-baseline/recipe/dapo/main_dapo.py", line 170, in run
-    trainer.fit()
-  File "/home/ma-user/modelarts/user-job-dir/NSR/NSR-baseline/recipe/dapo/dapo_ray_trainer.py", line 245, in fit
-    raise ValueError(
-ValueError: num_gen_batches=10 >= max_num_gen_batches=10. Generated too many. Please check if your data are too difficult. You could also try set max_num_gen_batches=0 to enable endless trials.
-
-Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+[36m(TaskRunner pid=4187)[0m dataset len: 1791700
+[36m(TaskRunner pid=4187)[0m Using dataset class: AnswerFormatDataset
+[36m(TaskRunner pid=4187)[0m dataset len: 960
+[36m(TaskRunner pid=4187)[0m Size of train dataloader: 1166, Size of val dataloader: 1
+[36m(TaskRunner pid=4187)[0m Total training steps: 300
+[36m(TaskRunner pid=4187)[0m colocated worker base class <class 'verl.single_controller.base.worker.Worker'>
+[36m(TaskRunner pid=4187)[0m DeprecationWarning: `ray.state.available_resources_per_node` is a private attribute and access will be removed in a future Ray version.
+[36m(TaskRunner pid=4187)[0m WARNING:2026-12-03 16:58:25,902:Waiting for register center actor BYjwTu_register_center to be ready. Elapsed time: 0 seconds out of 300 seconds.
+[36m(WorkerDict pid=4742)[0m Flash Attention 2.0 only supports torch.float16 and torch.bfloat16 dtypes, but the current dype in Qwen2ForCausalLM is torch.float32. You should run training or inference using Automatic Mixed-Precision via the `with torch.autocast(device_type='torch_device'):` decorator, or load the model with the `torch_dtype` argument. Example: `model = AutoModel.from_pretrained("openai/whisper-tiny", attn_implementation="flash_attention_2", torch_dtype=torch.float16)`
+[36m(WorkerDict pid=4742)[0m You are attempting to use Flash Attention 2.0 with a model not initialized on GPU. Make sure to move the model to GPU after initializing it on CPU with `model.to('cuda')`.
+[36m(WorkerDict pid=4742)[0m 
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m Model config after override: Qwen2Config {
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m   "architectures": [
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m     "Qwen2ForCausalLM"
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m   ],
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m   "attention_dropout": 0.0,
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m   "eos_token_id": 151645,
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m   "hidden_act": "silu",
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m   "hidden_size": 3584,
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m   "initializer_range": 0.02,
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m   "intermediate_size": 18944,
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m   "max_position_embeddings": 4096,
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m   "max_window_layers": 28,
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m   "model_type": "qwen2",
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m   "num_attention_heads": 28,
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m   "num_hidden_layers": 28,
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m   "num_key_value_heads": 4,
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m   "pad_token_id": 151643,
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m   "rms_norm_eps": 1e-06,
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m   "rope_scaling": null,
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m   "rope_theta": 10000.0,
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m   "sliding_window": 4096,
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m   "tie_word_embeddings": false,
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m   "torch_dtype": "bfloat16",
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m   "transformers_version": "4.51.0",
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m   "use_cache": true,
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m   "use_sliding_window": false,
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m   "vocab_size": 152064
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m }
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m 
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m 
+Loading checkpoint shards:  25%|██▌       | 1/4 [00:20<01:02, 20.69s/it]
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m Flash Attention 2.0 only supports torch.float16 and torch.bfloat16 dtypes, but the current dype in Qwen2ForCausalLM is torch.float32. You should run training or inference using Automatic Mixed-Precision via the `with torch.autocast(device_type='torch_device'):` decorator, or load the model with the `torch_dtype` argument. Example: `model = AutoModel.from_pretrained("openai/whisper-tiny", attn_implementation="flash_attention_2", torch_dtype=torch.float16)`[32m [repeated 15x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m You are attempting to use Flash Attention 2.0 with a model not initialized on GPU. Make sure to move the model to GPU after initializing it on CPU with `model.to('cuda')`.[32m [repeated 15x across cluster][0m
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m 
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s][32m [repeated 15x across cluster][0m
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m 
+Loading checkpoint shards:  50%|█████     | 2/4 [00:44<00:45, 22.74s/it][32m [repeated 16x across cluster][0m
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m 
+Loading checkpoint shards:  75%|███████▌  | 3/4 [01:07<00:22, 22.85s/it][32m [repeated 16x across cluster][0m
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m Monkey patch _flash_attention_forward in transformers.integrations.flash_attention
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m Skipping monkey patch for Qwen2ForCausalLM as use_fused_kernels is False or fused_kernels_backend is torch
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m 
+Loading checkpoint shards: 100%|██████████| 4/4 [01:28<00:00, 22.09s/it]
+Loading checkpoint shards: 100%|██████████| 4/4 [01:28<00:00, 22.19s/it]
+[36m(WorkerDict pid=3503, ip=192.168.104.187)[0m 
+Loading checkpoint shards:  75%|███████▌  | 3/4 [01:11<00:23, 23.72s/it][32m [repeated 15x across cluster][0m
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m Qwen2ForCausalLM contains 7.62B parameters
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m wrap_policy: functools.partial(<function _or_policy at 0x7f9f51fad9e0>, policies=[functools.partial(<function transformer_auto_wrap_policy at 0x7f9f51fad8a0>, transformer_layer_cls={<class 'transformers.models.qwen2.modeling_qwen2.Qwen2DecoderLayer'>})])
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m NCCL version 2.21.5+cuda12.4
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m Total steps: 300, num_warmup_steps: 0
+[36m(WorkerDict pid=3499, ip=192.168.104.187)[0m Monkey patch _flash_attention_forward in transformers.integrations.flash_attention[32m [repeated 15x across cluster][0m
+[36m(WorkerDict pid=3499, ip=192.168.104.187)[0m Skipping monkey patch for Qwen2ForCausalLM as use_fused_kernels is False or fused_kernels_backend is torch[32m [repeated 15x across cluster][0m
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m Actor use_remove_padding=True
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m Actor use_fused_kernels=False
+[36m(WorkerDict pid=3315, ip=192.168.104.187)[0m WARNING 12-03 17:06:02 [cuda.py:96] To see benefits of async output processing, enable CUDA graph. Since, enforce-eager is enabled, async output processor cannot be used
+[36m(WorkerDict pid=3498, ip=192.168.104.187)[0m /home/ma-user/anaconda3/envs/nsr/lib/python3.11/site-packages/torch/distributed/fsdp/fully_sharded_data_parallel.py:690: FutureWarning: FSDP.state_dict_type() and FSDP.set_state_dict_type() are being deprecated. Please use APIs, get_state_dict() and set_state_dict(), which can support different parallelisms, FSDP1, FSDP2, DDP. API doc: https://pytorch.org/docs/stable/distributed.checkpoint.html#torch.distributed.checkpoint.state_dict.get_state_dict .Tutorial: https://pytorch.org/tutorials/recipes/distributed_checkpoint_recipe.html .
+[36m(WorkerDict pid=3498, ip=192.168.104.187)[0m   warnings.warn(
+[36m(WorkerDict pid=3503, ip=192.168.104.187)[0m 
+Loading checkpoint shards: 100%|██████████| 4/4 [01:32<00:00, 22.57s/it]
+Loading checkpoint shards: 100%|██████████| 4/4 [01:32<00:00, 23.14s/it][32m [repeated 15x across cluster][0m
+[36m(WorkerDict pid=3498, ip=192.168.104.187)[0m kwargs: {'n': 1, 'logprobs': 0, 'max_tokens': 2048, 'detokenize': False, 'temperature': 1.0, 'top_k': -1, 'top_p': 1.0, 'ignore_eos': False}
+[36m(WorkerDict pid=4746)[0m WARNING 12-03 17:06:02 [cuda.py:96] To see benefits of async output processing, enable CUDA graph. Since, enforce-eager is enabled, async output processor cannot be used[32m [repeated 15x across cluster][0m
+[36m(TaskRunner pid=4187)[0m test_gen_batch meta info: {'eos_token_id': 151645, 'pad_token_id': 151643, 'recompute_log_prob': False, 'do_sample': True, 'validate': True}
+time="2026-12-03T17:06:50+08:00" level=info msg="startup catched, taking 540 seconds" file="watch_routine.go:53" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-03T17:06:50+08:00" level=info msg="event(name: UserXPUProcessStartEvent, msg: ) is being handled, len: 0" file="controller.go:126" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-03T17:06:50+08:00" level=info msg="the number of event listener is zero, registration is not required" file="controller.go:161" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-03T17:06:50+08:00" level=info msg="done handling event(name: UserXPUProcessStartEvent, msg: ), started listeners: []" file="controller.go:140" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-03T17:06:50+08:00" level=info msg="report event GPUProcStarted success" file="event.go:144" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+[36m(TaskRunner pid=4187)[0m validation generation end
+[36m(WorkerDict pid=4749)[0m kwargs: {'n': 1, 'logprobs': 0, 'max_tokens': 2048, 'detokenize': False, 'temperature': 1.0, 'top_k': -1, 'top_p': 1.0, 'ignore_eos': False}[32m [repeated 15x across cluster][0m
+[36m(TaskRunner pid=4187)[0m [prompt] system
+[36m(TaskRunner pid=4187)[0m Please reason step by step. The last line of your response must be Answer: <final answer>. Replace <final answer> with the actual answer. Do not wrap the final answer in LaTeX commands.
+[36m(TaskRunner pid=4187)[0m user
+[36m(TaskRunner pid=4187)[0m Solve the following math problem step by step. The last line of your response should be of the form Answer: $Answer (without quotes) where $Answer is the answer to the problem.
+[36m(TaskRunner pid=4187)[0m 
+[36m(TaskRunner pid=4187)[0m Find the largest possible real part of \[(75+117i)z+\frac{96+144i}{z}\]where $z$ is a complex number with $|z|=4$.
+[36m(TaskRunner pid=4187)[0m 
+[36m(TaskRunner pid=4187)[0m Remember to put your answer on its own line after "Answer:".
+[36m(TaskRunner pid=4187)[0m assistant
+[36m(TaskRunner pid=4187)[0m 
+[36m(TaskRunner pid=4187)[0m [response] Given the complex number \( z \) with \( |z| = 4 \), we need to find the largest possible real part of the expression \( (75+117i)z + \frac{96+144i}{z} \).
+[36m(TaskRunner pid=4187)[0m 
+[36m(TaskRunner pid=4187)[0m First, let \( z = 4e^{i\theta} \). Then \( \frac{1}{z} = \frac{1}{4e^{i\theta}} = \frac{1}{4} e^{-i\theta} \). Substituting these into the expression, we get:
+[36m(TaskRunner pid=4187)[0m \[
+[36m(TaskRunner pid=4187)[0m (75+117i)z + \frac{96+144i}{z} = (75+117i)4e^{i\theta} + \frac{96+144i}{4}e^{-i\theta} = 4(75+117i)e^{i\theta} + 24(1+3i)e^{-i\theta}.
+[36m(TaskRunner pid=4187)[0m \]
+[36m(TaskRunner pid=4187)[0m 
+[36m(TaskRunner pid=4187)[0m Next, we express \( e^{i\theta} \) and \( e^{-i\theta} \) in terms of sine and cosine:
+[36m(TaskRunner pid=4187)[0m \[
+[36m(TaskRunner pid=4187)[0m 4(75+117i)e^{i\theta} = 4(75+117i)(\cos\theta + i\sin\theta) = 4(75\cos\theta + 117i\cos\theta + 75i\sin\theta + 117i^2\sin\theta) = 4(75\cos\theta + 117i\cos\theta + 75i\sin\theta - 117\sin\theta) = 4(75\cos\theta - 117\sin\theta + i(117\cos\theta + 75\sin\theta)),
+[36m(TaskRunner pid=4187)[0m \]
+[36m(TaskRunner pid=4187)[0m \[
+[36m(TaskRunner pid=4187)[0m 24(1+3i)e^{-i\theta} = 24(1+3i)(\cos\theta - i\sin\theta) = 24(\cos\theta - i\sin\theta + 3i\cos\theta - 3i^2\sin\theta) = 24(\cos\theta - i\sin\theta + 3i\cos\theta + 3\sin\theta) = 24(\cos\theta + 3\sin\theta + i(3\cos\theta - \sin\theta)).
+[36m(TaskRunner pid=4187)[0m \]
+[36m(TaskRunner pid=4187)[0m 
+[36m(TaskRunner pid=4187)[0m Adding these two expressions together, we get:
+[36m(TaskRunner pid=4187)[0m \[
+[36m(TaskRunner pid=4187)[0m 4(75\cos\theta - 117\sin\theta + i(117\cos\theta + 75\sin\theta)) + 24(\cos\theta + 3\sin\theta + i(3\cos\theta - \sin\theta)) = (4 \cdot 75\cos\theta + 4 \cdot -117\sin\theta + 24\cos\theta + 24 \cdot 3\sin\theta) + i(4 \cdot 117\cos\theta + 4 \cdot 75\sin\theta + 24 \cdot 3\cos\theta - 24\sin\theta).
+[36m(TaskRunner pid=4187)[0m \]
+[36m(TaskRunner pid=4187)[0m 
+[36m(TaskRunner pid=4187)[0m Simplifying the real and imaginary parts, we get:
+[36m(TaskRunner pid=4187)[0m \[
+[36m(TaskRunner pid=4187)[0m (300\cos\theta - 468\sin\theta + 24\cos\theta + 72\sin\theta) + i(468\cos\theta + 300\sin\theta + 72\cos\theta - 24\sin\theta) = (324\cos\theta - 396\sin\theta) + i(540\cos\theta + 276\sin\theta).
+[36m(TaskRunner pid=4187)[0m \]
+[36m(TaskRunner pid=4187)[0m 
+[36m(TaskRunner pid=4187)[0m The real part of this expression is \( 324\cos\theta - 396\sin\theta \). To find the maximum value of \( 324\cos\theta - 396\sin\theta \), we use the identity for the maximum value of a linear combination of sine and cosine functions. The maximum value of \( a\cos\theta + b\sin\theta \) is \( \sqrt{a^2 + b^2} \). Here, \( a = 324 \) and \( b = -396 \), so we have:
+[36m(TaskRunner pid=4187)[0m \[
+[36m(TaskRunner pid=4187)[0m \sqrt{324^2 + (-396)^2} = \sqrt{104976 + 156816} = \sqrt{261792} = 512.
+[36m(TaskRunner pid=4187)[0m \]
+[36m(TaskRunner pid=4187)[0m 
+[36m(TaskRunner pid=4187)[0m Therefore, the largest possible real part of \( (75+117i)z + \frac{96+144i}{z} \) is \(\boxed{512}\).
+[36m(TaskRunner pid=4187)[0m [ground_truth] 540
+[36m(TaskRunner pid=4187)[0m [score] -1.0
+[36m(TaskRunner pid=4187)[0m [acc] False
+[36m(TaskRunner pid=4187)[0m [pred] 512
+[36m(TaskRunner pid=4187)[0m [boxed_fallback] 1.0
+[36m(TaskRunner pid=4187)[0m len reward_extra_infos_dict['reward']: 960
+[36m(TaskRunner pid=4187)[0m len reward_extra_infos_dict['score']: 960
+[36m(TaskRunner pid=4187)[0m len reward_extra_infos_dict['acc']: 960
+[36m(TaskRunner pid=4187)[0m len reward_extra_infos_dict['pred']: 960
+[36m(TaskRunner pid=4187)[0m len reward_extra_infos_dict['boxed_fallback']: 960
+[36m(TaskRunner pid=4187)[0m Dumped generations to /home/ma-user/work/bucket-pangu-green/lihourun/NSR/paper-runs/run-iPhRZkps/7b-baseline-300/validation/0.jsonl
+[36m(TaskRunner pid=4187)[0m ("Initial validation metrics: {'val-aux/math_dapo/reward/mean@32': "
+[36m(TaskRunner pid=4187)[0m  "-1.2637349446614583, 'val-aux/math_dapo/reward/std@32': 0.5406199614329131, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/reward/best@2/mean': -1.0299902994791665, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/reward/best@2/std': 0.48386367381476697, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/reward/worst@2/mean': -1.5010082682291668, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/reward/worst@2/std': 0.4117394579299069, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/reward/maj@2/mean': -1.2672241210937503, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/reward/maj@2/std': 0.5331295876422596, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/reward/best@4/mean': -0.8052612630208332, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/reward/best@4/std': 0.391749902920326, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/reward/worst@4/mean': -1.670216731770833, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/reward/worst@4/std': 0.28431146672627283, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/reward/maj@4/mean': -1.352771842447917, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/reward/maj@4/std': 0.44175806418026536, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/reward/best@8/mean': -0.6164833333333333, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/reward/best@8/std': 0.2827676114871476, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/reward/worst@8/mean': -1.7829351236979165, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/reward/worst@8/std': 0.18880628155182252, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/reward/maj@8/mean': -1.4020923502604168, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/reward/maj@8/std': 0.32534443867461893, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/reward/best@16/mean': -0.49125957031249995, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/reward/best@16/std': 0.1917875874386759, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/reward/worst@16/mean': -1.8607921223958332, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/reward/worst@16/std': 0.12022741660597032, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/reward/maj@16/mean': -1.4339875325520834, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/reward/maj@16/std': 0.21840716988726558, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/reward/best@32/mean': -0.40656689453125, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/reward/best@32/std': 0.11785271016282843, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/reward/worst@32/mean': -1.9083065104166665, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/reward/worst@32/std': 0.06933426524227863, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/reward/maj@32/mean': -1.4494118489583334, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/reward/maj@32/std': 0.15797466691417303, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/score/mean@32': -0.7854166666666667, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/score/std@32': 0.21618535303258163, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/score/best@2/mean': -0.7130666666666666, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/score/best@2/std': 0.21680139864883927, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/score/worst@2/mean': -0.8607333333333335, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/score/worst@2/std': 0.1442670158809532, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/score/maj@2/mean': -0.7894, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/score/maj@2/std': 0.21339527680267492, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/score/best@4/mean': -0.6330666666666666, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/score/best@4/std': 0.21464286050661657, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/score/worst@4/mean': -0.9106000000000001, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/score/worst@4/std': 0.09481657890264929, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/score/maj@4/mean': -0.7795333333333333, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/score/maj@4/std': 0.1673543154684331, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/score/best@8/mean': -0.5391999999999999, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/score/best@8/std': 0.2027200200406031, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/score/worst@8/mean': -0.9524000000000001, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/score/worst@8/std': 0.07141637992143927, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/score/maj@8/mean': -0.7681333333333332, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/score/maj@8/std': 0.11473155380961628, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/score/best@16/mean': -0.45213333333333333, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/score/best@16/std': 0.16568288402862313, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/score/worst@16/mean': -0.9825999999999999, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/score/worst@16/std': 0.0425489928177515, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/score/maj@16/mean': -0.7625333333333334, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/score/maj@16/std': 0.07638223306058081, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/score/best@32/mean': -0.38120000000000004, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/score/best@32/std': 0.10824154099703805, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/score/worst@32/mean': -0.9966000000000002, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/score/worst@32/std': 0.018667917526632168, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/score/maj@32/mean': -0.7591333333333333, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/score/maj@32/std': 0.057455575108339284, "
+[36m(TaskRunner pid=4187)[0m  "'val-core/math_dapo/acc/mean@32': 0.10729166666666666, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/acc/std@32': 0.10809267651629081, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/acc/best@2/mean': 0.14346666666666666, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/acc/best@2/std': 0.10840069932441967, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/acc/worst@2/mean': 0.06963333333333334, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/acc/worst@2/std': 0.0721335079404766, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/acc/maj@2/mean': 0.1053, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/acc/maj@2/std': 0.10669763840133746, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/acc/best@4/mean': 0.1834666666666667, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/acc/best@4/std': 0.10732143025330829, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/acc/worst@4/mean': 0.0447, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/acc/worst@4/std': 0.04740828945132462, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/acc/maj@4/mean': 0.11023333333333334, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/acc/maj@4/std': 0.08367715773421656, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/acc/best@8/mean': 0.23040000000000002, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/acc/best@8/std': 0.10136001002030155, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/acc/worst@8/mean': 0.023799999999999998, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/acc/worst@8/std': 0.03570818996071964, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/acc/maj@8/mean': 0.11593333333333332, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/acc/maj@8/std': 0.05736577690480814, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/acc/best@16/mean': 0.2739333333333333, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/acc/best@16/std': 0.08284144201431158, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/acc/worst@16/mean': 0.008700000000000001, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/acc/worst@16/std': 0.02127449640887575, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/acc/maj@16/mean': 0.11873333333333333, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/acc/maj@16/std': 0.038191116530290406, "
+[36m(TaskRunner pid=4187)[0m  "'val-core/math_dapo/acc/best@32/mean': 0.3094, "
+[36m(TaskRunner pid=4187)[0m  "'val-core/math_dapo/acc/best@32/std': 0.05412077049851902, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/acc/worst@32/mean': 0.0017, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/acc/worst@32/std': 0.009333958763316084, "
+[36m(TaskRunner pid=4187)[0m  "'val-core/math_dapo/acc/maj@32/mean': 0.12043333333333334, "
+[36m(TaskRunner pid=4187)[0m  "'val-core/math_dapo/acc/maj@32/std': 0.028727787554169642, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/boxed_fallback/mean@32': 0.571875, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/boxed_fallback/std@32': 0.4011358956552753, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/boxed_fallback/best@2/mean': 0.7504666666666666, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/boxed_fallback/best@2/std': 0.3352181442467376, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/boxed_fallback/worst@2/mean': 0.3935666666666667, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/boxed_fallback/worst@2/std': 0.345734543030131, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/boxed_fallback/maj@2/mean': 0.5725666666666667, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/boxed_fallback/maj@2/std': 0.39869202953523447, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/boxed_fallback/best@4/mean': 0.8946333333333334, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/boxed_fallback/best@4/std': 0.21946899326796457, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/boxed_fallback/worst@4/mean': 0.25270000000000004, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/boxed_fallback/worst@4/std': 0.23938830473040937, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/boxed_fallback/maj@4/mean': 0.4592333333333333, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/boxed_fallback/maj@4/std': 0.33450422613128983, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/boxed_fallback/best@8/mean': 0.9752333333333334, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/boxed_fallback/best@8/std': 0.09505246584196202, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/boxed_fallback/worst@8/mean': 0.16929999999999998, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/boxed_fallback/worst@8/std': 0.13517612625981326, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/boxed_fallback/maj@8/mean': 0.38433333333333325, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/boxed_fallback/maj@8/std': 0.24987349398470965, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/boxed_fallback/best@16/mean': 0.997, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/boxed_fallback/best@16/std': 0.024303424743743817, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/boxed_fallback/worst@16/mean': 0.12286666666666667, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/boxed_fallback/worst@16/std': 0.07594444806725008, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/boxed_fallback/maj@16/mean': 0.33956666666666663, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/boxed_fallback/maj@16/std': 0.16727054011102874, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/boxed_fallback/best@32/mean': 0.9998333333333334, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/boxed_fallback/best@32/std': 0.0033122217154292876, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/boxed_fallback/worst@32/mean': 0.09453333333333333, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/boxed_fallback/worst@32/std': 0.049349699034223544, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/boxed_fallback/maj@32/mean': 0.31603333333333333, "
+[36m(TaskRunner pid=4187)[0m  "'val-aux/math_dapo/boxed_fallback/maj@32/std': 0.1189977292281647}")
+[36m(TaskRunner pid=4187)[0m step:0 - val-aux/math_dapo/reward/mean@32:-1.2637349446614583 - val-aux/math_dapo/reward/std@32:0.5406199614329131 - val-aux/math_dapo/reward/best@2/mean:-1.0299902994791665 - val-aux/math_dapo/reward/best@2/std:0.48386367381476697 - val-aux/math_dapo/reward/worst@2/mean:-1.5010082682291668 - val-aux/math_dapo/reward/worst@2/std:0.4117394579299069 - val-aux/math_dapo/reward/maj@2/mean:-1.2672241210937503 - val-aux/math_dapo/reward/maj@2/std:0.5331295876422596 - val-aux/math_dapo/reward/best@4/mean:-0.8052612630208332 - val-aux/math_dapo/reward/best@4/std:0.391749902920326 - val-aux/math_dapo/reward/worst@4/mean:-1.670216731770833 - val-aux/math_dapo/reward/worst@4/std:0.28431146672627283 - val-aux/math_dapo/reward/maj@4/mean:-1.352771842447917 - val-aux/math_dapo/reward/maj@4/std:0.44175806418026536 - val-aux/math_dapo/reward/best@8/mean:-0.6164833333333333 - val-aux/math_dapo/reward/best@8/std:0.2827676114871476 - val-aux/math_dapo/reward/worst@8/mean:-1.7829351236979165 - val-aux/math_dapo/reward/worst@8/std:0.18880628155182252 - val-aux/math_dapo/reward/maj@8/mean:-1.4020923502604168 - val-aux/math_dapo/reward/maj@8/std:0.32534443867461893 - val-aux/math_dapo/reward/best@16/mean:-0.49125957031249995 - val-aux/math_dapo/reward/best@16/std:0.1917875874386759 - val-aux/math_dapo/reward/worst@16/mean:-1.8607921223958332 - val-aux/math_dapo/reward/worst@16/std:0.12022741660597032 - val-aux/math_dapo/reward/maj@16/mean:-1.4339875325520834 - val-aux/math_dapo/reward/maj@16/std:0.21840716988726558 - val-aux/math_dapo/reward/best@32/mean:-0.40656689453125 - val-aux/math_dapo/reward/best@32/std:0.11785271016282843 - val-aux/math_dapo/reward/worst@32/mean:-1.9083065104166665 - val-aux/math_dapo/reward/worst@32/std:0.06933426524227863 - val-aux/math_dapo/reward/maj@32/mean:-1.4494118489583334 - val-aux/math_dapo/reward/maj@32/std:0.15797466691417303 - val-aux/math_dapo/score/mean@32:-0.7854166666666667 - val-aux/math_dapo/score/std@32:0.21618535303258163 - val-aux/math_dapo/score/best@2/mean:-0.7130666666666666 - val-aux/math_dapo/score/best@2/std:0.21680139864883927 - val-aux/math_dapo/score/worst@2/mean:-0.8607333333333335 - val-aux/math_dapo/score/worst@2/std:0.1442670158809532 - val-aux/math_dapo/score/maj@2/mean:-0.7894 - val-aux/math_dapo/score/maj@2/std:0.21339527680267492 - val-aux/math_dapo/score/best@4/mean:-0.6330666666666666 - val-aux/math_dapo/score/best@4/std:0.21464286050661657 - val-aux/math_dapo/score/worst@4/mean:-0.9106000000000001 - val-aux/math_dapo/score/worst@4/std:0.09481657890264929 - val-aux/math_dapo/score/maj@4/mean:-0.7795333333333333 - val-aux/math_dapo/score/maj@4/std:0.1673543154684331 - val-aux/math_dapo/score/best@8/mean:-0.5391999999999999 - val-aux/math_dapo/score/best@8/std:0.2027200200406031 - val-aux/math_dapo/score/worst@8/mean:-0.9524000000000001 - val-aux/math_dapo/score/worst@8/std:0.07141637992143927 - val-aux/math_dapo/score/maj@8/mean:-0.7681333333333332 - val-aux/math_dapo/score/maj@8/std:0.11473155380961628 - val-aux/math_dapo/score/best@16/mean:-0.45213333333333333 - val-aux/math_dapo/score/best@16/std:0.16568288402862313 - val-aux/math_dapo/score/worst@16/mean:-0.9825999999999999 - val-aux/math_dapo/score/worst@16/std:0.0425489928177515 - val-aux/math_dapo/score/maj@16/mean:-0.7625333333333334 - val-aux/math_dapo/score/maj@16/std:0.07638223306058081 - val-aux/math_dapo/score/best@32/mean:-0.38120000000000004 - val-aux/math_dapo/score/best@32/std:0.10824154099703805 - val-aux/math_dapo/score/worst@32/mean:-0.9966000000000002 - val-aux/math_dapo/score/worst@32/std:0.018667917526632168 - val-aux/math_dapo/score/maj@32/mean:-0.7591333333333333 - val-aux/math_dapo/score/maj@32/std:0.057455575108339284 - val-core/math_dapo/acc/mean@32:0.10729166666666666 - val-aux/math_dapo/acc/std@32:0.10809267651629081 - val-aux/math_dapo/acc/best@2/mean:0.14346666666666666 - val-aux/math_dapo/acc/best@2/std:0.10840069932441967 - val-aux/math_dapo/acc/worst@2/mean:0.06963333333333334 - val-aux/math_dapo/acc/worst@2/std:0.0721335079404766 - val-aux/math_dapo/acc/maj@2/mean:0.1053 - val-aux/math_dapo/acc/maj@2/std:0.10669763840133746 - val-aux/math_dapo/acc/best@4/mean:0.1834666666666667 - val-aux/math_dapo/acc/best@4/std:0.10732143025330829 - val-aux/math_dapo/acc/worst@4/mean:0.0447 - val-aux/math_dapo/acc/worst@4/std:0.04740828945132462 - val-aux/math_dapo/acc/maj@4/mean:0.11023333333333334 - val-aux/math_dapo/acc/maj@4/std:0.08367715773421656 - val-aux/math_dapo/acc/best@8/mean:0.23040000000000002 - val-aux/math_dapo/acc/best@8/std:0.10136001002030155 - val-aux/math_dapo/acc/worst@8/mean:0.023799999999999998 - val-aux/math_dapo/acc/worst@8/std:0.03570818996071964 - val-aux/math_dapo/acc/maj@8/mean:0.11593333333333332 - val-aux/math_dapo/acc/maj@8/std:0.05736577690480814 - val-aux/math_dapo/acc/best@16/mean:0.2739333333333333 - val-aux/math_dapo/acc/best@16/std:0.08284144201431158 - val-aux/math_dapo/acc/worst@16/mean:0.008700000000000001 - val-aux/math_dapo/acc/worst@16/std:0.02127449640887575 - val-aux/math_dapo/acc/maj@16/mean:0.11873333333333333 - val-aux/math_dapo/acc/maj@16/std:0.038191116530290406 - val-core/math_dapo/acc/best@32/mean:0.3094 - val-core/math_dapo/acc/best@32/std:0.05412077049851902 - val-aux/math_dapo/acc/worst@32/mean:0.0017 - val-aux/math_dapo/acc/worst@32/std:0.009333958763316084 - val-core/math_dapo/acc/maj@32/mean:0.12043333333333334 - val-core/math_dapo/acc/maj@32/std:0.028727787554169642 - val-aux/math_dapo/boxed_fallback/mean@32:0.571875 - val-aux/math_dapo/boxed_fallback/std@32:0.4011358956552753 - val-aux/math_dapo/boxed_fallback/best@2/mean:0.7504666666666666 - val-aux/math_dapo/boxed_fallback/best@2/std:0.3352181442467376 - val-aux/math_dapo/boxed_fallback/worst@2/mean:0.3935666666666667 - val-aux/math_dapo/boxed_fallback/worst@2/std:0.345734543030131 - val-aux/math_dapo/boxed_fallback/maj@2/mean:0.5725666666666667 - val-aux/math_dapo/boxed_fallback/maj@2/std:0.39869202953523447 - val-aux/math_dapo/boxed_fallback/best@4/mean:0.8946333333333334 - val-aux/math_dapo/boxed_fallback/best@4/std:0.21946899326796457 - val-aux/math_dapo/boxed_fallback/worst@4/mean:0.25270000000000004 - val-aux/math_dapo/boxed_fallback/worst@4/std:0.23938830473040937 - val-aux/math_dapo/boxed_fallback/maj@4/mean:0.4592333333333333 - val-aux/math_dapo/boxed_fallback/maj@4/std:0.33450422613128983 - val-aux/math_dapo/boxed_fallback/best@8/mean:0.9752333333333334 - val-aux/math_dapo/boxed_fallback/best@8/std:0.09505246584196202 - val-aux/math_dapo/boxed_fallback/worst@8/mean:0.16929999999999998 - val-aux/math_dapo/boxed_fallback/worst@8/std:0.13517612625981326 - val-aux/math_dapo/boxed_fallback/maj@8/mean:0.38433333333333325 - val-aux/math_dapo/boxed_fallback/maj@8/std:0.24987349398470965 - val-aux/math_dapo/boxed_fallback/best@16/mean:0.997 - val-aux/math_dapo/boxed_fallback/best@16/std:0.024303424743743817 - val-aux/math_dapo/boxed_fallback/worst@16/mean:0.12286666666666667 - val-aux/math_dapo/boxed_fallback/worst@16/std:0.07594444806725008 - val-aux/math_dapo/boxed_fallback/maj@16/mean:0.33956666666666663 - val-aux/math_dapo/boxed_fallback/maj@16/std:0.16727054011102874 - val-aux/math_dapo/boxed_fallback/best@32/mean:0.9998333333333334 - val-aux/math_dapo/boxed_fallback/best@32/std:0.0033122217154292876 - val-aux/math_dapo/boxed_fallback/worst@32/mean:0.09453333333333333 - val-aux/math_dapo/boxed_fallback/worst@32/std:0.049349699034223544 - val-aux/math_dapo/boxed_fallback/maj@32/mean:0.31603333333333333 - val-aux/math_dapo/boxed_fallback/maj@32/std:0.1189977292281647
+[36m(TaskRunner pid=4187)[0m 
+Training Progress:   0%|          | 0/300 [00:00<?, ?it/s]
+[36m(WorkerDict pid=4749)[0m /home/ma-user/anaconda3/envs/nsr/lib/python3.11/site-packages/torch/distributed/fsdp/fully_sharded_data_parallel.py:690: FutureWarning: FSDP.state_dict_type() and FSDP.set_state_dict_type() are being deprecated. Please use APIs, get_state_dict() and set_state_dict(), which can support different parallelisms, FSDP1, FSDP2, DDP. API doc: https://pytorch.org/docs/stable/distributed.checkpoint.html#torch.distributed.checkpoint.state_dict.get_state_dict .Tutorial: https://pytorch.org/tutorials/recipes/distributed_checkpoint_recipe.html .[32m [repeated 15x across cluster][0m
+[36m(WorkerDict pid=4749)[0m   warnings.warn([32m [repeated 15x across cluster][0m
+[36m(WorkerDict pid=3498, ip=192.168.104.187)[0m NCCL version 2.21.5+cuda12.4
+[36m(TaskRunner pid=4187)[0m /home/ma-user/modelarts/user-job-dir/NSR/NSR-baseline/recipe/dapo/dapo_ray_trainer.py:364: FutureWarning: Warning: Function 'verl.trainer.ppo.metric_utils.reduce_metrics' is deprecated. Please use 'verl.utils.metric.reduce_metrics' instead.
+[36m(TaskRunner pid=4187)[0m   actor_output_metrics = reduce_metrics(actor_output.meta_info["metrics"])
+[36m(TaskRunner pid=4187)[0m step:1 - global_seqlen/min:735232 - global_seqlen/max:880338 - global_seqlen/minmax_diff:145106 - global_seqlen/balanced_min:826893 - global_seqlen/balanced_max:826894 - global_seqlen/mean:826893.3125 - actor/entropy:7.826081275939941 - actor/ppl:2510.15478515625 - actor/pg_loss:0.36433914947944385 - actor/pg_clipfrac:6.710319996727776e-05 - actor/ppo_kl:3.384707940294144e-05 - actor/pg_clipfrac_lower:0.0 - actor/grad_norm:0.06652986491099 - perf/mfu/actor:0.44187621508265834 - perf/max_memory_allocated_gb:67.71579217910767 - perf/max_memory_reserved_gb:88.931640625 - perf/cpu_memory_used_gb:58.21869659423828 - actor/lr:1e-06 - critic/score/mean:-0.9114298820495605 - critic/score/max:1.0 - critic/score/min:-2.0 - critic/rewards/mean:-0.9114298820495605 - critic/rewards/max:1.0 - critic/rewards/min:-2.0 - critic/advantages/mean:-0.3566257655620575 - critic/advantages/max:3.749994993209839 - critic/advantages/min:-3.749994993209839 - critic/returns/mean:-0.3566257655620575 - critic/returns/max:3.749994993209839 - critic/returns/min:-3.749994993209839 - response_length/mean:1426.8170166015625 - response_length/max:2048.0 - response_length/min:156.0 - response_length/clip_ratio:0.5655517578125 - prompt_length/mean:188.208984375 - prompt_length/max:651.0 - prompt_length/min:120.0 - prompt_length/clip_ratio:0.0 - timing_s/generate_sequences:578.8690185546875 - timing_s/reshard:4.004190444946289 - timing_s/gen:620.4816814810038 - timing_s/reward:19.521642845124006 - timing_s/old_log_prob:228.45009857416153 - timing_s/adv:0.24792588502168655 - timing_s/update_actor:291.2229275368154 - timing_s/step:1162.4102662168443 - timing_per_token_ms/adv:1.8739258837403416e-05 - timing_per_token_ms/gen:0.05308486784052884 - timing_per_token_ms/update_actor:0.022011827518620745 - perf/total_num_tokens:13230293 - perf/time_per_step:1162.4102662168443 - perf/throughput:711.3609854730458 - train/num_gen_batches:1
+[36m(WorkerDict pid=4748)[0m NCCL version 2.21.5+cuda12.4[32m [repeated 6x across cluster][0m
+[36m(TaskRunner pid=4187)[0m 
+Training Progress:   0%|          | 1/300 [19:26<96:51:59, 1166.28s/it]
