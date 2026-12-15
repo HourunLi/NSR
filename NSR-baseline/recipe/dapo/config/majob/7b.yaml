@@ -1,6 +1,6 @@
 # @package _global_
 
-# Training settings from recipe/nsr/DAPO_baseline_7b.sh (4096-token context).
+# 7B response budget, overlong buffer and warmup from recipe/nsr/NSR_delta_0.1_7b.sh.
 defaults:
   - common
   - _self_
@@ -12,19 +12,21 @@ majob:
 
 data:
   max_prompt_length: 2048
-  max_response_length: 2048
+  max_response_length: 8192
   gen_batch_size: 1536
   train_batch_size: 512
 
 actor_rollout_ref:
   model:
     path: ${oc.env:MODEL_PATH,${oc.env:RAY_DATA_HOME}/models/Qwen2.5-Math-7B}
-    # Use the base checkpoint's native context for actor training and vLLM.
+    # Project-specific long-context settings shared by the actor and vLLM.
     override_config:
-      max_position_embeddings: 4096
-      rope_theta: 10000.0
+      max_position_embeddings: 16384
+      rope_theta: 40000.0
       rope_scaling: null
   actor:
+    optim:
+      lr_warmup_steps: 10
     ppo_mini_batch_size: 32
     ppo_max_token_len_per_gpu: 10240
     ulysses_sequence_parallel_size: 2
@@ -42,4 +44,4 @@ algorithm:
 
 reward_model:
   overlong_buffer:
-    len: 1024
+    len: 4096

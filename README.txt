@@ -27,7 +27,7 @@ cd "${MA_JOB_DIR}/NSR" && bash majob.sh both 7b
 # 启动脚本优先查找系统驱动，并从运行时搜索路径中移除 ModelArts 注入的 CUDA 11.4 compat 目录。
 # majob.sh 保留 CUDA_VISIBLE_DEVICES，按实际可用卡数、batch size 和并行度选择 GPU 数量。
 # 例如单节点有 6 张可用卡时两个预设都会选 4 张。可用 N_GPUS_PER_NODE=4 显式指定卡数。
-# 7B 复用 DAPO_baseline_7b.sh 的 4096-token 训练参数，使用 2 路序列并行。
+# 7B 输入上限 2048、回答上限 8192，使用 2 路序列并行。训练和 vLLM 运行时统一覆盖上下文配置，无需修改模型文件。
 # 卡数通过检查后仍需满足显存要求。
 # 共享盘 NSR 根目录为 /home/ma-user/work/bucket-pangu-green/lihourun/NSR，
 # 对应开发机的 /data/lihourun/NSR。路径不同可设置 RAY_DATA_HOME。

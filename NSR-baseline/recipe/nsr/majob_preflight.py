@@ -26,14 +26,16 @@ def check_inputs(config):
     model = json.loads((model_path / "config.json").read_text(encoding="utf-8"))
     overrides = OmegaConf.to_container(config.actor_rollout_ref.model.override_config, resolve=True)
     effective_model = {**model, **overrides}
+    is_7b = config.majob.experiment_prefix == "7b"
+    positions, theta = (16384, 40000.0) if is_7b else (4096, 10000.0)
     if (
         model.get("model_type") != "qwen2"
         or model.get("hidden_size") != config.majob.model_hidden_size
-        or effective_model.get("max_position_embeddings") != 4096
-        or float(effective_model.get("rope_theta", 0)) != 10000.0
+        or effective_model.get("max_position_embeddings") != positions
+        or float(effective_model.get("rope_theta", 0)) != theta
         or effective_model.get("rope_scaling") is not None
     ):
-        raise ValueError(f"The model at {model_path} must match the native {config.majob.model_id} profile.")
+        raise ValueError(f"The model at {model_path} must match the {config.majob.model_id} profile.")
     changes = {key: value for key, value in overrides.items() if model.get(key) != value}
     if changes:
         print(f"Applying model config overrides for this run: {changes}", file=sys.stderr)
@@ -51,6 +53,8 @@ def check_inputs(config):
             f"and prompt + response <= model context ({context})."
         )
     rollout = config.actor_rollout_ref.rollout
+    if is_7b and rollout.engine_kwargs.vllm.hf_overrides != overrides:
+        raise ValueError("7B actor and vLLM must use the same model overrides.")
     max_batched_tokens = rollout.max_num_batched_tokens
     if max_batched_tokens is None:
         max_batched_tokens = prompt + response
